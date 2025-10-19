@@ -1,0 +1,22 @@
+﻿@model IEnumerable<demo.Models.User> // định nghĩa kiểu dữ liệu nhận từ Controller
+@{
+    ViewData["Title"] = "User Index";
+}
+<h2>User</h2>
+<p>@Html.ActionLink("Add New", "Create")</p>
+
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Full Name</th>
+    </tr>
+    @foreach (var p in Model) // dùng cú pháp Razor để lập qua danh sách user.
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.Username</td>
+            <td>@p.FullName</td>
+        </tr>
+    }
+</table>
